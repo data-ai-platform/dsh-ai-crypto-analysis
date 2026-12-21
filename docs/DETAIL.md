@@ -1,9 +1,9 @@
 # AI Crypto Analysis
 
-Compare cryptocurrencies, daily spot prices, returns and drawdowns with charts in chat. Open the full report for details.
+Compare spot returns, volatility and drawdowns across cryptocurrencies in DeepSeek Harness. Switch between price, correlation and turnover charts in chat.
 
 Questions go to a cloud service and may use credits. Sign in through your browser. Reconnecting updates shared sign-in.
 
-Try “Use AI Crypto Analysis to compare BTC and ETH over the latest 30 complete calendar days. Plot indexed returns and calculate maximum drawdown.”
+> Compare BTC, ETH, SOL and BNB over the last 90 days. Analyze returns, volatility, maximum drawdown and trading volume trends. Generate normalized price charts, a correlation heatmap and drawdown curves.
 
-Uses Crypto Daily Trading Data. Check the date in the report. No live prices or trade execution.
+Choose **View full report** to check dates, price units and data gaps. Historical data only. No trading.
