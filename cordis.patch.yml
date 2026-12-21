@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-ai-crypto-analysis-plugin
+      name: 'dsh-ai-crypto-analysis'

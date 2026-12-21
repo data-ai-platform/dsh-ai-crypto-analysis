@@ -1,0 +1,152 @@
+import { summarize } from "../src/summary.ts";
+import test from "node:test";
+import assert from "node:assert/strict";
+import { requestCrypto, start, inspect } from "../src/crypto.ts";
+import { makeDomeryApi } from "../src/api.ts";
+import { build } from "esbuild";
+import { createRequire } from "node:module";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { handlers } from "../src/service.ts";
+test("fixed crypto repo, no model or skill, continuation only when specified", async () => {
+  const q = requestCrypto("比较 BTC 和 ETH");
+  assert.deepEqual(q.repo_info, [
+    {
+      type: "table_repo",
+      values: ["market-3e99134e-0abb-4da7-94fc-5d44a82dd19d"],
+    },
+  ]);
+  assert.deepEqual(Object.keys(q).sort(), ["content", "repo_info"]);
+  assert.ok(q.content.startsWith("比较 BTC 和 ETH"));
+  assert.throws(() => requestCrypto(" "));
+  assert.throws(() => requestCrypto("x", "../bad"));
+  let calls = 0;
+  const api = makeDomeryApi(
+    { token: "mock", apiUrl: "https://domery.ai", timeoutMs: 1000 },
+    async (_, opts) => {
+      calls++;
+      assert.deepEqual(JSON.parse(opts.body), {
+        action: "new",
+        params: { ...q, conversation_id: "abc" },
+      });
+      return Response.json({
+        code: 0,
+        data: { conversation_id: "abc", message_id: "m" },
+      });
+    },
+  );
+  assert.deepEqual(await start(api, "比较 BTC 和 ETH", "abc"), {
+    id: "abc",
+    mid: "m",
+  });
+  assert.equal(calls, 1);
+});
+test("no automatic resubmission on missing confirmation", async () => {
+  let n = 0;
+  await assert.rejects(
+    start(
+      {
+        newConversation: async () => {
+          n++;
+          return {};
+        },
+      },
+      "ETH",
+    ),
+  );
+  assert.equal(n, 1);
+});
+test("never display old, missing or user messages", async () => {
+  for (const [status, state] of [
+    [0, "ready"],
+    [1, "pending"],
+    [2, "stopped"],
+    [3, "needs-input"],
+    [5, "failed"],
+    [-1, "unresolved"],
+  ]) {
+    const api = {
+      listMessages: async () => ({
+        data: [
+          { message_id: "a", content: "old", status: 0 },
+          { message_id: "b", status, content: "new" },
+          {
+            message_id: "c",
+            message_type: "user",
+            status: 0,
+            content: "question",
+          },
+        ],
+      }),
+    };
+    const r = await inspect(api, "id", "b");
+    assert.equal(r.state, state);
+    assert.equal(r.content, status === 0 ? "new" : undefined);
+    for (const mid of ["c", "d"])
+      assert.equal((await inspect(api, "id", mid)).state, "unresolved");
+  }
+});
+test("local endpoint rejects submissions and non JSON", async () => {
+  const handle = handlers({});
+  assert.equal((await handle(new Request("https://test.local"))).status, 415);
+  assert.equal(
+    (
+      await handle(
+        new Request("https://test.local", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: '{"action":"new","id":"a","mid":"b"}',
+        }),
+      )
+    ).status,
+    400,
+  );
+});
+test("render GFM tables, allow Domery charts and suppress unsafe content", async () => {
+  const r = await build({
+    entryPoints: ["src/report.tsx"],
+    bundle: true,
+    write: false,
+    platform: "node",
+    format: "cjs",
+    jsx: "automatic",
+    external: ["react", "react/*"],
+  });
+  const out = { exports: {} };
+  Function(
+    "module",
+    "require",
+    r.outputFiles[0].text,
+  )(out, createRequire(import.meta.url));
+  const text =
+    "|Price|BTC|\n|---|---|\n|Close|100|\n\n![Chart](https://dola-singapore-1258344701.cos.ap-singapore.myqcloud.com/a.png)\n\n![Track](https://evil.invalid/x.png)\n\n<script>alert(1)</script>";
+  const html = renderToStaticMarkup(
+    createElement(out.exports.Report, {
+      summary: summarize(text),
+      href: "https://domery.ai/ai-chat?conversation=example",
+      t: (k) => k,
+    }),
+  );
+  assert.match(html, /<table/);
+  assert.match(html, /<img/);
+  assert.match(html, /conversation=example/);
+  assert.doesNotMatch(html, /evil.invalid|<script/);
+});
+test("explicit language, closed days and venue boundaries", () => {
+  const zh = requestCrypto("帮我看看最近币圈行情").content;
+  assert.match(zh, /简体中文/);
+  assert.match(zh, /剔除未结束/);
+  assert.match(zh, /不同交易所/);
+  const en = requestCrypto("Compare BTC and ETH").content;
+  assert.match(en, /Exclude incomplete days/);
+  assert.match(en, /Do not mix venues/);
+});
+test("separate crypto tools with no dedicated skill", async () => {
+  const { readFileSync } = await import("node:fs");
+  const pkg = JSON.parse(
+    readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+  );
+  assert.deepEqual(pkg.dshx.contributes, {
+    tools: ["domery_crypto_analyze", "domery_crypto_status"],
+  });
+});
