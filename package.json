@@ -1,7 +1,7 @@
 {
   "name": "dsh-ai-crypto-analysis",
-  "version": "0.2.0",
-  "description": "Analyze cryptocurrency prices, returns and drawdowns with Domery in DeepSeek Harness.",
+  "version": "0.2.3",
+  "description": "Analyze cryptocurrency prices, returns and drawdowns in DeepSeek Harness.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -39,8 +39,8 @@
   "dshx": {
     "contributes": {
       "tools": [
-        "domery_crypto_analyze",
-        "domery_crypto_status"
+        "crypto_analyze",
+        "crypto_analysis_status"
       ]
     }
   },
@@ -66,7 +66,6 @@
     "dsh",
     "dsh-plugin",
     "deepseek-harness",
-    "domery",
     "cryptocurrency",
     "crypto-analysis"
   ],

@@ -3,13 +3,13 @@ import { defineTool } from "@deepseek-ai/dsh-tools";
 
 import { account } from "./account.ts";
 import { handlers, launch, status, failure } from "./service.ts";
-import { base } from "./config.ts";
+
 export const name = "dsh-ai-crypto-analysis";
 export const inject = ["tools", "systemPrompt"];
 export const Config = z.object({});
 const description =
-  "Analyze cryptocurrency spot markets in Domery (加密货币、币圈、比特币、以太坊、BTC、ETH). Compare daily prices, volumes, returns and drawdowns. No live quotes or trading.";
-const body = `For cryptocurrency market overviews and spot prices, including BTC and ETH, use domery_crypto_analyze once with the original question. The crypto library is preselected. Never reuse stock conversation IDs. Skip knowledge-base selection and duplicate calls to generic report tools. Respect explicit tool choices. Never send secrets, use for US equities or place trades. If cloud processing is unclear, explain that the question goes to Domery and may use credits before asking for confirmation. For follow-ups pass the prior crypto conversation_id only. For progress use domery_crypto_status with both IDs. On pending, give the conversation link and say the card will update automatically. End the turn. Do not resubmit after errors or timeout. If login is needed, use the account card. The card previews key findings, metrics and charts. Direct users to the returned Domery conversation for the full report. Do not paste the full report into chat. Never fabricate figures. Reply in the user's language.`;
+  "Analyze cryptocurrency spot markets (加密货币、币圈、比特币、以太坊、BTC、ETH). Compare daily prices, volumes, returns and drawdowns. No live quotes or trading.";
+const body = `For cryptocurrency market overviews and spot prices, including BTC and ETH, use crypto_analyze once with the original question. The crypto library is preselected. Never reuse stock conversation IDs. Skip knowledge-base selection and duplicate calls to generic report tools. Respect explicit tool choices. Never send secrets, use for US equities or place trades. If cloud processing is unclear, explain that the question is sent to the cloud service and may use credits before asking for confirmation. For follow-ups pass the prior crypto conversation_id only. For progress use crypto_analysis_status with both IDs. On pending, say briefly that analysis is running and the card refreshes automatically. Do not print internal IDs or URLs. End the turn. Do not resubmit after errors or timeout. If login is needed, use the account card. The card previews key findings, metrics and charts. For full results, refer to the View full report button on the card. Use the plugin name without vendor branding. Do not paste the full report into chat. Never fabricate figures. Reply in the user's language.`;
 const output = {
   schema: {
     type: "object",
@@ -26,37 +26,32 @@ const presentation = {
   output,
   presentCall: () => ({
     card: "generic",
-    title: "Domery Crypto",
+    title: "AI Crypto Analysis",
     kind: "fetch",
   }),
-  presentResult: () => ({ card: "generic", title: "Domery Crypto" }),
+  presentResult: () => ({ card: "generic", title: "AI Crypto Analysis" }),
 };
 function result(state: string, id?: string, mid?: string, title?: string) {
   const payload = {
-    kind: "domery-crypto",
+    kind: "crypto-analysis",
     state,
     ...(id && mid ? { id, mid } : {}),
     ...(title ? { title, startedAt: Date.now() } : {}),
   };
-  const link = id
-    ? base + "/ai-chat?conversation=" + encodeURIComponent(id)
-    : "";
   const text =
     state === "login"
-      ? "Authorize Domery from the Domery account card, then retry."
+      ? "Sign in using the account card, then retry."
       : state === "error"
-        ? "Could not confirm the request. Check Domery before resubmitting."
-        : "Domery Crypto " +
+        ? "Check the original analysis session before resubmitting."
+        : "AI Crypto Analysis " +
           state +
           " conversation_id=" +
           id +
           " message_id=" +
           mid +
-          " " +
-          link +
           (state === "pending"
-            ? " The summary card refreshes automatically. Link to the full report in Domery. Do not resubmit or wait."
-            : "");
+            ? " The summary card updates automatically. Do not resubmit or wait."
+            : " Use the card to open the full report.");
   return { text, payload };
 }
 export function apply(ctx) {
@@ -78,14 +73,14 @@ export function apply(ctx) {
   ctx.effect(
     () =>
       ctx.systemPrompt.section({
-        name: "tool:domery-crypto",
+        name: "tool:crypto-analysis",
         order: 118,
         text: body,
       }),
     name + ".prompt",
   );
   const make = defineTool({
-    name: "domery_crypto_analyze",
+    name: "crypto_analyze",
     description,
     parameters: {
       question: {
@@ -95,8 +90,7 @@ export function apply(ctx) {
       },
       conversation_id: {
         type: "string",
-        description:
-          "Only for a follow-up in a previous Domery crypto conversation.",
+        description: "Only for a follow-up in a previous crypto conversation.",
       },
     },
     ...presentation,
@@ -114,9 +108,9 @@ export function apply(ctx) {
     },
   });
   const check = defineTool({
-    name: "domery_crypto_status",
+    name: "crypto_analysis_status",
     description:
-      "Check an existing Domery crypto analysis without creating a new task.",
+      "Check an existing crypto analysis without creating a new task.",
     parameters: {
       conversation_id: { type: "string", required: true },
       message_id: { type: "string", required: true },

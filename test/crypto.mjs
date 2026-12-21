@@ -147,6 +147,6 @@ test("separate crypto tools with no dedicated skill", async () => {
     readFileSync(new URL("../package.json", import.meta.url), "utf8"),
   );
   assert.deepEqual(pkg.dshx.contributes, {
-    tools: ["domery_crypto_analyze", "domery_crypto_status"],
+    tools: ["crypto_analyze", "crypto_analysis_status"],
   });
 });

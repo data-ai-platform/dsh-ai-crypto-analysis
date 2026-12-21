@@ -1,9 +1,9 @@
-# AI Crypto Analysis by Domery
+# AI Crypto Analysis
 
-Compare cryptocurrencies, daily spot prices, returns and drawdowns with charts in chat. Open the full report in Domery.
+Compare cryptocurrencies, daily spot prices, returns and drawdowns with charts in chat. Open the full report for details.
 
-Questions go to Domery and may use credits. Sign-in is shared with Domery Video and US Stocks.
+Questions go to a cloud service and may use credits. Sign in through your browser. Reconnecting updates shared sign-in.
 
-Try “Use Domery Crypto Analysis to compare BTC and ETH over the latest 30 complete calendar days. Plot indexed returns and calculate maximum drawdown.”
+Try “Use AI Crypto Analysis to compare BTC and ETH over the latest 30 complete calendar days. Plot indexed returns and calculate maximum drawdown.”
 
 Uses Crypto Daily Trading Data. Check the date in the report. No live prices or trade execution.
