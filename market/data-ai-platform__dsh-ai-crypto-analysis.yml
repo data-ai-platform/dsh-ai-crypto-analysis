@@ -5,4 +5,4 @@ description:
   en: Compare spot returns, volatility and drawdowns across cryptocurrencies in DeepSeek Harness. Requires a cloud account.
   zh: 在 DeepSeek Harness 里比较加密货币现货的收益、波动率和回撤，在对话中切换走势、相关性和成交额图表。需登录云端账号。
 icon: https://raw.githubusercontent.com/data-ai-platform/dsh-ai-crypto-analysis/main/assets/crypto.png
-tarball: https://github.com/data-ai-platform/dsh-ai-crypto-analysis/releases/download/v0.2.3/dsh-ai-crypto-analysis-0.2.3.tgz
+tarball: https://github.com/data-ai-platform/dsh-ai-crypto-analysis/releases/download/v0.6.2/dsh-ai-crypto-analysis-0.6.2.tgz

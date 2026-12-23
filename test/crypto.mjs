@@ -8,7 +8,7 @@ import { createRequire } from "node:module";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { handlers } from "../src/service.ts";
-test("fixed crypto repo, no model or skill, continuation only when specified", async () => {
+test("fixed crypto repo, default Flash model without skill, continuation only when specified", async () => {
   const q = requestCrypto("比较 BTC 和 ETH");
   assert.deepEqual(q.repo_info, [
     {
@@ -16,7 +16,14 @@ test("fixed crypto repo, no model or skill, continuation only when specified", a
       values: ["market-3e99134e-0abb-4da7-94fc-5d44a82dd19d"],
     },
   ]);
-  assert.deepEqual(Object.keys(q).sort(), ["content", "repo_info"]);
+  assert.deepEqual(Object.keys(q).sort(), [
+    "content",
+    "model_id",
+    "repo_info",
+    "thinking_enabled",
+  ]);
+  assert.equal(q.model_id, "20210");
+  assert.equal(q.thinking_enabled, false);
   assert.ok(q.content.startsWith("比较 BTC 和 ETH"));
   assert.throws(() => requestCrypto(" "));
   assert.throws(() => requestCrypto("x", "../bad"));
