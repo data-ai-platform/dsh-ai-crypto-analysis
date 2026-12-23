@@ -1,6 +1,6 @@
 # AI Crypto Analysis
 
-[简体中文](https://github.com/data-ai-platform/dsh-ai-crypto-analysis/blob/main/README.zh.md) · [Mac ZIP](https://github.com/data-ai-platform/dsh-ai-crypto-analysis/releases/download/v0.6.2/dsh-ai-crypto-analysis-0.6.2-mac.zip) · [DSH .tgz](https://github.com/data-ai-platform/dsh-ai-crypto-analysis/releases/download/v0.6.2/dsh-ai-crypto-analysis-0.6.2.tgz)
+[简体中文](https://github.com/data-ai-platform/dsh-ai-crypto-analysis/blob/main/README.zh.md) · [Mac ZIP](https://github.com/data-ai-platform/dsh-ai-crypto-analysis/releases/download/v0.6.6/dsh-ai-crypto-analysis-0.6.6-mac.zip) · [DSH .tgz](https://github.com/data-ai-platform/dsh-ai-crypto-analysis/releases/download/v0.6.6/dsh-ai-crypto-analysis-0.6.6.tgz)
 
 Did BTC and ETH fall together? Compare them with SOL and BNB over the same 90 days, then switch from cumulative returns to drawdowns, correlations and turnover.
 
@@ -14,7 +14,7 @@ Did BTC and ETH fall together? Compare them with SOL and BNB over the same 90 da
 
 Use DeepSeek Harness 0.3 and a cloud account. **Your question goes to the cloud service and may use account credits.** Run DSH and your browser on the same computer.
 
-1. **Mac desktop:** Start DSH once, then quit. Extract the [Mac installer](https://github.com/data-ai-platform/dsh-ai-crypto-analysis/releases/download/v0.6.2/dsh-ai-crypto-analysis-0.6.2-mac.zip) and run `bash install.command` in the extracted folder. The installer backs up your desktop profile. Alternatively, download the [plugin package](https://github.com/data-ai-platform/dsh-ai-crypto-analysis/releases/download/v0.6.2/dsh-ai-crypto-analysis-0.6.2.tgz) and install it by local path in DSH.
+1. **Mac desktop:** Start DSH once, then quit. Extract the [Mac installer](https://github.com/data-ai-platform/dsh-ai-crypto-analysis/releases/download/v0.6.6/dsh-ai-crypto-analysis-0.6.6-mac.zip) and run `bash install.command` in the extracted folder. The installer backs up your desktop profile. Alternatively, download the [plugin package](https://github.com/data-ai-platform/dsh-ai-crypto-analysis/releases/download/v0.6.6/dsh-ai-crypto-analysis-0.6.6.tgz) and install it by local path in DSH.
 2. Restart DSH. Open **Plugins → AI Crypto Analysis → Sign in** and authorize in your browser.
 3. Send the prompt above. The tool requests `deepseek-v4.1-flash` and shows available preliminary data while the report is being prepared. There is no plugin time limit on the analysis. Stopping the turn stops local polling. The cloud job may continue.
 4. Switch charts or select a chart to enlarge it. Choose **View full report** to inspect the methodology and ask follow-up questions in the original session.
@@ -54,7 +54,7 @@ npm run check:package
 With the DSH CLI installed, add your local build to the web profile.
 
 ```sh
-dsh plugin --profile web add "file:$PWD/dist/dsh-ai-crypto-analysis-0.6.2.tgz"
+dsh plugin --profile web add "file:$PWD/dist/dsh-ai-crypto-analysis-0.6.6.tgz"
 ```
 
 For the desktop archive, run `npm run pack:mac`. The installer and package appear in `dist/`.

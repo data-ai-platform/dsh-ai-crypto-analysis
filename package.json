@@ -1,6 +1,6 @@
 {
   "name": "dsh-ai-crypto-analysis",
-  "version": "0.6.2",
+  "version": "0.6.6",
   "description": "Compare spot returns, volatility and drawdowns across cryptocurrencies in DeepSeek Harness.",
   "type": "module",
   "main": "lib/index.js",
