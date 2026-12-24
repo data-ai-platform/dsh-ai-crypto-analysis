@@ -1,6 +1,6 @@
 {
   "name": "dsh-ai-crypto-analysis",
-  "version": "0.6.10",
+  "version": "0.6.11",
   "description": "Compare Bitcoin (BTC), Ethereum (ETH) and other crypto assets using Binance spot daily candles. Explore returns, volatility, drawdowns, turnover and a correlation heatmap in an interactive report. Requires a cloud account.",
   "type": "module",
   "main": "lib/index.js",
@@ -65,7 +65,7 @@
     "unified": "11.0.5"
   },
   "engines": {
-    "dsh": "0.2.2-rc.5 || ^0.3.0-rc.2"
+    "dsh": ">=0.1.7-alpha.1"
   },
   "keywords": [
     "dsh",
