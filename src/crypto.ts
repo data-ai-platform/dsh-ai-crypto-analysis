@@ -24,7 +24,11 @@ export function requestCrypto(
       ? "仅使用指定的加密货币知识库。除非用户明确指定其他语言，否则标题、表头和正文均用简体中文。先简述结论，注明数据表、交易所、交易对、计价单位、时区、实际区间和最新完整数据日期。剔除未结束的当日，不把历史日线当实时行情。不同交易所或计价单位不可直接混算。说明缺失或延迟，仅报告实际计算的指标。比较时使用 Markdown 表格。"
       : "Use only the selected crypto dataset. Reply in the requested language or that of the question. Lead with findings. State the table, venue, pairs, quote units, time zone, range and latest complete date. Exclude incomplete days. Do not mix venues or quotes. Disclose stale or missing data, never claim live quotes. Report only computed metrics. Use Markdown tables for comparisons.";
   return {
-    content: question.trim() + "\n\n" + guidance + chartInstruction(lang),
+    content:
+      question.trim() +
+      "\n\n" +
+      guidance +
+      (question.includes("The client renders") ? "" : chartInstruction(lang)),
     model_id: "20210", // DeepSeek V4.1 Flash
     thinking_enabled: false,
     repo_info: [{ type: "table_repo", values: [repo] }],
