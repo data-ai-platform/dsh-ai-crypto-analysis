@@ -13,14 +13,21 @@ export function quoteOnly(q: string) {
     q,
   );
 }
-export function quoteRequest(crypto: boolean, light: boolean, prefix: string) {
+export function quoteRequest(
+  crypto: boolean,
+  light: boolean,
+  prefix: string,
+  search = false,
+) {
   const fields = crypto
-    ? "symbol,date,open,high,low,close,volume,quote_asset_volume,taker_buy_quote_asset_volume from Binance spot daily bars (UTC). Use one quote currency and venue."
+    ? "symbol,date,open,high,low,close,volume,quote_asset_volume,taker_buy_quote_asset_volume from Binance spot daily bars (UTC). Use one quote currency and venue. For relative last N complete days, anchor on the latest available completed UTC bar (MAX(date) strictly before today UTC, for the requested pair, or latest common completed date for comparisons). Use a subquery or CTE to select [anchor minus N-1 calendar days, anchor] inclusively. If lagging behind yesterday explicitly state the cutoff and delay. Do not anchor to yesterday when data lags. Never fill internal gaps or pull earlier bars to hide gaps. Preserve explicit historical start/end dates exactly."
     : "symbol,timeline_date,price_open,price_high,price_low,price_close,volume_1d from the adjusted daily table. All four prices must be corporate-action adjusted on the same basis. If unavailable, use symbol,timeline_date,adjusted_close_price.";
   return (
-    "Only use the selected dataset. No web search or search_extra_knowledge. For price requests select " +
+    (search
+      ? "For price data use the selected table. Select "
+      : "Only use the selected dataset. No web search or search_extra_knowledge. For price requests select ") +
     fields +
-    " Include symbol even for one instrument in SQL. Use complete sessions only and the requested period (default last 180 sessions, max 5000 rows total). Return ISO dates, numeric values, no invented data. Save the result promptly as " +
+    " Include symbol even for one instrument in SQL. Use complete sessions only and the requested period (default last 180 sessions, max 5000 rows total). Return ISO dates, numeric values, no invented data. Use one row per symbol and day. Check each symbol has the requested number of distinct dates, or state the shortfall. Save the result promptly as " +
     prefix +
     "daily.csv with these exact columns. The client renders candles and volume. Do not repeat these plots. " +
     (light
