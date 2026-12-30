@@ -1,3 +1,4 @@
+import brandIcon from "../assets/crypto.png";
 import {
   Preferences,
   Version,
@@ -21,7 +22,7 @@ export const name = "dsh-ai-crypto-analysis";
 export const inject = ["slots", "locale"];
 const route = "/api/dsh-ai-crypto-analysis/cloud";
 const link = (id: string) =>
-  "https://domery.ai/ai-chat?conversation=" + encodeURIComponent(id);
+  "https://axirow.ai/ai-chat?conversation=" + encodeURIComponent(id);
 const call = (action: string, data = {}) =>
   fetch(route, {
     method: "POST",
@@ -62,26 +63,7 @@ const button = {
 };
 const subtle = { fontSize: 12, opacity: 0.72 };
 function MarketIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      width="32"
-      height="32"
-      viewBox="0 0 32 32"
-      style={{ flexShrink: 0 }}
-    >
-      <rect fill="#5242b4" width="32" height="32" rx="9" />
-      <g
-        stroke="white"
-        fill="none"
-        strokeWidth="1.9"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M16 5 26 11v10l-10 6-10-6V11zM6 11l10 6 10-6M16 17v10M11 8l10 6v5" />
-      </g>
-    </svg>
-  );
+  return <img src={brandIcon} alt="" width={32} height={32} style={{ flexShrink: 0 }} />;
 }
 function CloudTime({ t, start, end, done = false }: any) {
   const [now, setNow] = useState(() => Date.now());
@@ -233,7 +215,7 @@ function Account({ t, meta, scope, inputActions }: any) {
           refresh((x) => x + 1);
           return;
         }
-        if (!authorizeUrl?.startsWith("https://domery.ai/connect/authorize?"))
+        if (!authorizeUrl?.startsWith("https://axirow.ai/connect/authorize?"))
           throw Error();
         setUrl(authorizeUrl);
         window.open(authorizeUrl, "_blank", "noopener,noreferrer");
@@ -639,7 +621,7 @@ function CardBody({ inputActions, meta, t, scope, latest }) {
           <span style={subtle}>{t("note")}</span>
         )}
         <a
-          href={id ? link(id) : "https://domery.ai/ai-chat"}
+          href={id ? link(id) : "https://axirow.ai/ai-chat"}
           target="_blank"
           rel="noreferrer"
           style={button}
